@@ -9,11 +9,15 @@ Live: https://benyoriki.github.io/Acara/
 ├── index.html
 ├── style.css
 ├── script.js
+├── manifest.webmanifest      (PWA)
+├── sw.js                     (PWA, offline)
 ├── README.md
 └── assets/
-    ├── favicon.svg
-    ├── og-cover.jpg
-    ├── logo-bjsm.png
+    ├── favicon.svg  favicon-48.png
+    ├── og-cover.jpg              (preview link WhatsApp, 1200x800)
+    ├── logo-bjsm.png             (logo, bingkai 5%)
+    ├── icon-192.png  icon-512.png  icon-maskable-512.png
+    ├── apple-touch-icon.png
     ├── artist-radit-echoman.webp
     ├── artist-king-mas-mus.webp
     ├── artist-dub-kubetu.webp
@@ -36,6 +40,15 @@ Timpa file di `assets/` dengan **nama yang sama**.
 ## Data resmi yang belum tersedia
 Buka `script.js`, bagian `CONFIG` di atas. Isi `ticketUrl`, `ticketInfo`, `eventTime`, `mapsEmbed`, dan `contacts`.
 Bagian yang kosong tetap tersembunyi, jadi tidak ada data karangan.
+
+## Preview link WhatsApp
+Gambar: `assets/og-cover.jpg`. Judul dan deskripsi ada di `<head>` `index.html` (`og:title`, `og:description`).
+WhatsApp menyimpan cache preview. Setelah mengganti gambar/teks, kirim ulang link dengan tambahan `?v=2` di belakang URL.
+
+## PWA (Instal Aplikasi)
+Tombol Instal muncul otomatis di header (desktop/tablet) dan di menu HP saat browser mendukung.
+Di iPhone/iPad (Safari) tombol menampilkan petunjuk "Bagikan > Tambah ke Layar Utama".
+PWA butuh HTTPS (GitHub Pages sudah HTTPS). Jika `sw.js` diubah, naikkan `V` (mis. `bjsm-v3`).
 
 ## Tema Light / Dark
 Tombol sun/moon di header. Pilihan disimpan di `localStorage` (`bjsm-theme`).

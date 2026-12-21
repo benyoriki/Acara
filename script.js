@@ -46,6 +46,35 @@
     if (mq.addEventListener) mq.addEventListener('change', onSys); else if (mq.addListener) mq.addListener(onSys);
   }
 
+  /* ---------- PWA: service worker + tombol instal ---------- */
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+  var installBtns = [doc.getElementById('installBtn'), doc.getElementById('installMenuBtn')];
+  var iosTip = doc.getElementById('iosTip');
+  var deferredPrompt = null;
+  var isStandalone = function () { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; };
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function showInstall(v) { installBtns.forEach(function (b) { if (b) b.hidden = !v; }); }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferredPrompt = e;
+    if (!isStandalone()) showInstall(true);
+  });
+  window.addEventListener('appinstalled', function () { deferredPrompt = null; showInstall(false); if (iosTip) iosTip.hidden = true; });
+  if (isIOS && !isStandalone()) showInstall(true);
+  installBtns.forEach(function (b) {
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var mn = doc.getElementById('menu'); if (mn) { mn.classList.remove('open'); doc.body.style.overflow = ''; var tg = doc.getElementById('toggle'); if (tg) { tg.setAttribute('aria-expanded', 'false'); tg.setAttribute('aria-label', 'Buka menu'); } }
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function () { deferredPrompt = null; showInstall(false); });
+      } else if (iosTip) { iosTip.hidden = false; }
+    });
+  });
+  var tipX = doc.getElementById('iosTipClose');
+  if (tipX) tipX.addEventListener('click', function () { iosTip.hidden = true; });
+
   /* ---------- Nav ---------- */
   var toggle = doc.getElementById('toggle');
   var menu = doc.getElementById('menu');
