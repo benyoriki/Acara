@@ -18,18 +18,37 @@
     }
   };
 
-  var doc = document;
-  doc.documentElement.classList.add('js');
+  var doc = document, root = doc.documentElement;
+  root.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Tema (Light / Dark) ---------- */
+  var KEY = 'bjsm-theme';
+  var themeBtn = doc.getElementById('themeBtn');
+  var metaTheme = doc.querySelector('meta[name="theme-color"]');
+  function stored() { try { var v = localStorage.getItem(KEY); return (v === 'light' || v === 'dark') ? v : null; } catch (e) { return null; } }
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeBtn.setAttribute('aria-pressed', String(t === 'dark'));
+    themeBtn.setAttribute('aria-label', t === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap');
+    if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#120F0C' : '#FFD21F');
+  }
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    if (!reduce) { root.classList.add('theme-anim'); setTimeout(function () { root.classList.remove('theme-anim'); }, 650); }
+    applyTheme(next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onSys = function (e) { if (!stored()) applyTheme(e.matches ? 'dark' : 'light'); };
+    if (mq.addEventListener) mq.addEventListener('change', onSys); else if (mq.addListener) mq.addListener(onSys);
+  }
+
   /* ---------- Nav ---------- */
-  var nav = doc.getElementById('nav');
   var toggle = doc.getElementById('toggle');
   var menu = doc.getElementById('menu');
-  function onScroll() { nav.classList.toggle('is-solid', window.scrollY > 40); }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
   function setMenu(open) {
     menu.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
@@ -37,17 +56,15 @@
     doc.body.style.overflow = open ? 'hidden' : '';
   }
   toggle.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
-  menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+  menu.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) setMenu(false); });
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1100) setMenu(false); });
 
-  /* active link */
-  var links = [].slice.call(menu.querySelectorAll('a'));
+  var links = [].slice.call(menu.querySelectorAll('a:not(.dl)'));
   if ('IntersectionObserver' in window) {
     var secObs = new IntersectionObserver(function (es) {
       es.forEach(function (en) {
-        if (en.isIntersecting) {
-          links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id); });
-        }
+        if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     ['home', 'about', 'lineup', 'experience', 'gallery', 'location', 'contact'].forEach(function (id) {
@@ -60,55 +77,11 @@
   if ('IntersectionObserver' in window && !reduce) {
     var ro = new IntersectionObserver(function (es) {
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    rev.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 70 + 'ms'; ro.observe(el); });
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    rev.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 70 + 'ms'; ro.observe(el); });
   } else {
     rev.forEach(function (el) { el.classList.add('in'); });
   }
-
-  /* ---------- Light parallax (desktop + motion allowed) ---------- */
-  var depthEls = [].slice.call(doc.querySelectorAll('[data-depth]'));
-  var canParallax = !reduce && window.matchMedia('(min-width: 900px)').matches;
-  if (canParallax && depthEls.length) {
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        var y = window.scrollY;
-        if (y < window.innerHeight * 1.3) {
-          depthEls.forEach(function (el) {
-            el.style.transform = 'translate3d(0,' + (y * parseFloat(el.dataset.depth)).toFixed(1) + 'px,0)';
-          });
-        }
-        ticking = false;
-      });
-    }, { passive: true });
-  }
-
-  /* Ganti foto: timpa file di folder assets dengan nama yang sama */
-  function tryImage(el, url) {
-    if (!el) return;
-    var img = new Image();
-    img.onload = function () {
-      el.style.backgroundImage = 'url("' + url + '")';
-      el.classList.add('has-img');
-      el.dataset.src = url;
-    };
-    img.src = url; // 404 diabaikan secara senyap
-  }
-  function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
-
-  var artistSlugs = ['radit-echoman', 'king-mas-mus', 'dub-kubetu', 'steppa-gyal', 'westboys', 'discopper', 'andreas-chrs'];
-  tryImage(doc.querySelector('.feature .ph'), 'assets/artist-' + artistSlugs[0] + '.webp');
-  [].slice.call(doc.querySelectorAll('.artist .ph')).forEach(function (el, i) {
-    tryImage(el, 'assets/artist-' + artistSlugs[i + 1] + '.webp');
-  });
-  var gal = [].slice.call(doc.querySelectorAll('.m .ph'));
-  gal.forEach(function (el, i) { tryImage(el, 'assets/gallery-0' + (i + 1) + '.webp'); });
-  tryImage(doc.querySelector('.about__visual .ph--tall'), 'assets/about-01.webp');
-  tryImage(doc.querySelector('.about__visual .ph--small'), 'assets/about-02.webp');
-  tryImage(doc.querySelector('.exp__bg .ph'), 'assets/experience.webp');
 
   /* ---------- Lightbox ---------- */
   var lb = doc.getElementById('lb'), lbImg = doc.getElementById('lbImg'), lbCap = doc.getElementById('lbCap');
@@ -116,10 +89,9 @@
   var cur = 0, lastFocus = null;
   function show(i) {
     cur = (i + items.length) % items.length;
-    var ph = items[cur].querySelector('.ph');
-    lbImg.className = 'lb__img ph' + (ph.classList.contains('has-img') ? ' has-img' : '');
-    lbImg.style.backgroundImage = ph.style.backgroundImage || '';
-    lbImg.setAttribute('data-label', items[cur].dataset.label || '');
+    var img = items[cur].querySelector('img');
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
     lbCap.textContent = items[cur].dataset.label || '';
   }
   function openLb(i) { lastFocus = doc.activeElement; show(i); lb.hidden = false; doc.body.style.overflow = 'hidden'; doc.getElementById('lbClose').focus(); }
@@ -167,7 +139,7 @@
     any = true;
     if (k === 'organizer') {
       li.textContent = 'Organizer: ' + v;
-      li.style.cssText = 'display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--gold);border-radius:999px;font-size:12px;letter-spacing:.18em;text-transform:uppercase';
+      li.style.cssText = 'display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--yellow);border-radius:999px;font-size:13px;letter-spacing:.18em;text-transform:uppercase';
     } else {
       var a = doc.createElement('a');
       a.textContent = labels[k];
