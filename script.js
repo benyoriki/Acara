@@ -86,13 +86,7 @@
     }, { passive: true });
   }
 
-  /* ---------- Image placeholders → real images (otomatis jika file ada) ----------
-     Taruh foto di:
-       assets/artists/radit-echoman.webp, king-mas-mus.webp, dub-kubetu.webp,
-                      steppa-gyal.webp, westboys.webp, discopper.webp, andreas-chrs.webp
-       assets/gallery/01.webp … 06.webp   (dokumentasi resmi acara ini)
-       assets/images/about-1.webp, about-2.webp, experience.webp
-     Tidak perlu mengubah HTML/CSS. Jika file tidak ada, placeholder tetap tampil. */
+  /* Ganti foto: timpa file di folder assets dengan nama yang sama */
   function tryImage(el, url) {
     if (!el) return;
     var img = new Image();
@@ -106,15 +100,15 @@
   function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
 
   var artistSlugs = ['radit-echoman', 'king-mas-mus', 'dub-kubetu', 'steppa-gyal', 'westboys', 'discopper', 'andreas-chrs'];
-  tryImage(doc.querySelector('.feature .ph'), 'assets/artists/' + artistSlugs[0] + '.webp');
+  tryImage(doc.querySelector('.feature .ph'), 'assets/artist-' + artistSlugs[0] + '.webp');
   [].slice.call(doc.querySelectorAll('.artist .ph')).forEach(function (el, i) {
-    tryImage(el, 'assets/artists/' + artistSlugs[i + 1] + '.webp');
+    tryImage(el, 'assets/artist-' + artistSlugs[i + 1] + '.webp');
   });
   var gal = [].slice.call(doc.querySelectorAll('.m .ph'));
-  gal.forEach(function (el, i) { tryImage(el, 'assets/gallery/0' + (i + 1) + '.webp'); });
-  tryImage(doc.querySelector('.about__visual .ph--tall'), 'assets/images/about-1.webp');
-  tryImage(doc.querySelector('.about__visual .ph--small'), 'assets/images/about-2.webp');
-  tryImage(doc.querySelector('.exp__bg .ph'), 'assets/images/experience.webp');
+  gal.forEach(function (el, i) { tryImage(el, 'assets/gallery-0' + (i + 1) + '.webp'); });
+  tryImage(doc.querySelector('.about__visual .ph--tall'), 'assets/about-01.webp');
+  tryImage(doc.querySelector('.about__visual .ph--small'), 'assets/about-02.webp');
+  tryImage(doc.querySelector('.exp__bg .ph'), 'assets/experience.webp');
 
   /* ---------- Lightbox ---------- */
   var lb = doc.getElementById('lb'), lbImg = doc.getElementById('lbImg'), lbCap = doc.getElementById('lbCap');

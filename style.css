@@ -267,3 +267,24 @@ h2 em{font-family:var(--f-serif);font-style:italic;text-transform:none;font-weig
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* ===== Redesign 2027 ===== */
+.brand{display:grid;gap:2px;position:relative;z-index:120}.credit{font-size:10px;color:#cbbf9f;letter-spacing:.02em}.credit a{color:#e8c55a;text-decoration:underline}
+.credit--foot{text-align:center;margin:36px 0 8px;font-size:13px;position:relative}
+.dl,.btn--dl{display:inline-flex;align-items:center;gap:8px;color:#e8c55a}.btn--dl{border-color:#c9a227;background:linear-gradient(120deg,#2b2109,#0b0907)}.btn--dl:hover{background:#c9a227;color:#0b0907}
+.ph.has-img{background-size:cover;background-position:center}.ph.has-img::before,.ph.has-img::after,.ph.has-img>*{display:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:conic-gradient(from 155deg at 72% -5%,transparent,#e8c55a30 12deg,transparent 26deg,#d2272f30 40deg,transparent 54deg)}
+.eq{position:absolute;left:0;right:0;bottom:10px;height:54px;display:flex;gap:4px;align-items:flex-end;opacity:.55;z-index:-1}.eq i{flex:1;height:100%;background:linear-gradient(#e8c55a,#a3161d);transform-origin:bottom;animation:eq 1.1s var(--d) ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.12)}}
+.hero__stage .speaker{position:relative;inset:auto;flex:0 0 22%;background:linear-gradient(160deg,#2a2116,#0b0907);border:2px solid #6b561c;border-radius:6px;box-shadow:0 30px 50px #000}
+.hero__stage .vinyl{position:relative;inset:auto;flex:0 0 50%;width:auto;height:auto;margin:0;opacity:1}.vinyl svg{width:100%;height:auto;animation:turn 18s linear infinite}@keyframes turn{to{rotate:360deg}}
+.hero__stage{display:flex;align-items:center;justify-content:center;gap:2%}
+.artists .artist:nth-child(even){translate:0 32px}.artist .ph{transition:scale .5s,filter .5s}.artist:hover .ph{scale:1.04;filter:brightness(1.18)}.artists{padding-bottom:32px}
+.about{background:linear-gradient(115deg,#0b0907 60%,#14251a)}.acts{background:#190b0b}.spons{background:#f3e9d2;color:#0b0907}.spons h2 em,.spons .eyebrow{color:#a3161d}.spons .slot{color:#0b0907;border-color:#0b0907}
+.foot{border-top:8px solid #c9a227}
+@media(min-width:900px){.hero{padding-top:100px;padding-bottom:80px}.hero__content{max-width:55%;margin:0}.hero__title{font-size:clamp(64px,8.4vw,150px)}.hero__stage{left:56%;right:3%}}
+@media(min-width:900px) and (max-width:1239px){.nav__menu{gap:12px}.nav__menu a{letter-spacing:.06em;font-size:11px}.nav__menu .dl{font-size:0}}
+@media(max-width:899px){.hero{flex-direction:column;justify-content:flex-start;padding-top:84px;padding-bottom:72px}.hero__stage{position:relative;inset:auto;z-index:0;width:100%;max-width:420px;height:150px;flex:none}.hero__stage .vinyl{flex-basis:40%}.hero__content{margin:8px 0 0;width:100%}.hero__title{font-size:clamp(48px,17vw,100px);line-height:.92}.hero__cta{display:grid;gap:10px}.scroll{display:none}.artists .artist:nth-child(even){translate:0 18px}}
+@media(prefers-reduced-motion:reduce){.eq i,.vinyl svg{animation:none}}
+html,body{overflow-x:clip}.hero__stage{overflow:clip}.vinyl svg{border-radius:50%}
+.hero__stage .speaker--r{display:block}
