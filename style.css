@@ -387,3 +387,15 @@ h2 em{font-style:normal;color:var(--em);-webkit-text-stroke:0}
 
 @media (max-width:1400px) and (min-width:1101px){.nav__menu a{padding:9px 9px;font-size:14px;letter-spacing:.08em}.nav__menu a.dl{padding:10px 13px}.credit{margin-left:44px}}
 @media (max-width:1250px) and (min-width:1101px){.nav__menu a.dl{font-size:0;gap:0;padding:10px 12px}.nav__menu a.dl svg{width:20px;height:20px}}
+
+/* Pemutar musik */
+.music{position:fixed;z-index:90;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;height:56px;padding:0 20px 0 16px;border:3px solid var(--ink);border-radius:999px;background:var(--yellow);color:var(--ink);box-shadow:4px 4px 0 var(--shadow);font:700 15px var(--f-body);cursor:pointer}
+.music svg{fill:currentColor;flex:none}
+.music__stop,.music.is-on .music__play{display:none}
+.music.is-on .music__stop{display:inline}
+.music.is-on{background:var(--red);color:var(--cream);animation:music-beat 1s ease-in-out infinite}
+.music:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.foot{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+@keyframes music-beat{50%{transform:scale(1.06)}}
+@media (max-width:600px){.music{width:56px;padding:0;justify-content:center}.music__txt{display:none}}
+@media (prefers-reduced-motion:reduce){.music.is-on{animation:none}}

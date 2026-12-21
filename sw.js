@@ -1,5 +1,5 @@
 /* BJSM 2027 — service worker sederhana (offline shell) */
-var V = 'bjsm-v3';
+var V = 'bjsm-v4';
 var CORE = ['./', 'index.html', 'style.css', 'script.js', 'manifest.webmanifest',
   'assets/favicon.svg', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/logo-bjsm.png'];
 self.addEventListener('install', function (e) {

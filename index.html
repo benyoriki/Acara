@@ -391,5 +391,23 @@ html.bl-lock,html.bl-lock body{overflow:hidden}
 </div>
 
 <script src="script.js" defer></script>
+<!-- PEMUTAR MUSIK -->
+<audio id="bgm" src="assets/anak_pantai_imanez.mp3" preload="none" loop></audio>
+<button type="button" class="music" id="music" aria-label="Putar musik">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path class="music__play" d="M8 5v14l11-7z"/><path class="music__stop" d="M6 6h12v12H6z"/></svg>
+  <span class="music__txt">Putar musik</span>
+</button>
+<script>
+(function(){
+  var a=document.getElementById('bgm'),b=document.getElementById('music'),t=b.querySelector('.music__txt');
+  function ui(on){var s=on?'Stop musik':'Putar musik';b.classList.toggle('is-on',on);t.textContent=s;b.setAttribute('aria-label',s)}
+  b.addEventListener('click',function(){
+    if(a.paused){ui(true);a.play().catch(function(){ui(false)})}
+    else{a.pause();a.currentTime=0;ui(false)}
+  });
+  a.addEventListener('play',function(){ui(true)});
+  a.addEventListener('pause',function(){ui(false)});
+})();
+</script>
 </body>
 </html>
